@@ -981,6 +981,34 @@ export default function Home() {
                 </select>
                 <ChevronDown size={13} />
               </div> */}
+              {page !== "Dashboard" && (
+                <button
+                  type="button"
+                  className="text-button"
+                  onClick={() => {
+                    if (modal === "student") {
+                      // Close the add-student form and return to the Students dashboard.
+                      setModal("");
+                      setPage("Students");
+                    } else {
+                      setPage("Dashboard");
+                      setQuery("");
+                      setFilter("All schools");
+                    }
+                    setSidebarOpen(false);
+                  }}
+                  aria-label={
+                    modal === "student"
+                      ? "Back to students"
+                      : "Back to dashboard"
+                  }
+                >
+                  <ChevronLeft size={16} />
+                  {modal === "student"
+                    ? "Back to Students"
+                    : "Back to Dashboard"}
+                </button>
+              )}
               {!isDirector && (
                 <button
                   className="btn btn-primary"
